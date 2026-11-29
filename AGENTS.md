@@ -4,7 +4,7 @@ This repository is the single source of truth for the public skill text. The doc
 
 ## Content
 
-Write public content in English, for an assistant with no prior HugeX context. Keep each entrypoint brief and operational, with detailed examples in linked references. Every skill needs `name`, `description`, and `metadata.hx.version` / `metadata.hx.minServerVersion` frontmatter. Keep descriptions specific about when to load the skill.
+Write public content in English, for an assistant with no prior HugeX context. Keep each entrypoint brief and operational, with detailed examples in linked references. Every skill needs `name`, `description`, and flat string metadata keys `hx-version` / `hx-min-server-version` in its frontmatter. Keep descriptions specific about when to load the skill.
 
 Use the rules named **Terminology** and **The internal / public boundary** in the private documentation repository's contributor guide. Public terminology is summarized in the [HugeX glossary](https://docs.hugex.co/introduction/glossary/):
 
@@ -17,6 +17,6 @@ Verify every cited tool and argument against the MCP definitions and every docum
 
 ## Validation and releases
 
-Run `task manifest` after changing skill files, then `task check` before committing. The manifest is generated and versioned; never hand-edit its hashes. There is no CI: checks run locally. Keep skill semantic versions and minimum server versions consistent with the contracts they use. Installation instructions must agree with the plugin metadata.
+Run `task manifest` after changing skill files, then `task check` before committing. The manifest is generated and versioned; never hand-edit its hashes. It preserves each skill's complete frontmatter as an additive `frontmatter` object. There is no CI: checks run locally. Keep skill semantic versions and minimum server versions consistent with the contracts they use. Installation instructions must agree with the plugin metadata.
 
 Do not change the license from `TBD` until the owner chooses it.

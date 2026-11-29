@@ -2,9 +2,8 @@
 name: hugex
 description: "Connect to HugeX with OAuth and choose the right tools and skills for Workers, artifacts, skills, tools, or Knowledge. Load when setting up the hugex MCP server or starting work in an unfamiliar HugeX environment."
 metadata:
-  hx:
-    version: "0.4.0"
-    minServerVersion: "2.1.0"
+  hx-version: "0.4.1"
+  hx-min-server-version: "2.1.0"
 ---
 
 # HugeX
@@ -17,7 +16,7 @@ Workers run in sessions and can use tools and Knowledge.
 
 1. Obtain the canonical MCP URL from **Artifacts → Connect MCP** in HugeX; do not guess the host or append a second `/mcp`. Follow [connection steps for your client](references/clients.md): Claude web or desktop, ChatGPT, Claude Code, Codex, Cursor, or another compatible client.
 2. Speak in the user's language, using simple terms. Explain the browser sign-in and permission choices before they open. Obtain approval before each configuration change or installation; show files and destinations before writes. Let the client manage OAuth; never copy browser tokens or paste credentials into configuration.
-3. Check the server version reported at initialization against `metadata.hx.minServerVersion`. Request additional scopes through OAuth consent when needed; product permissions still apply to every object.
+3. Check the server version reported at initialization against `metadata.hx-min-server-version`. Request additional scopes through OAuth consent when needed; product permissions still apply to every object.
 
 | Scope | Enables |
 | --- | --- |
@@ -54,15 +53,23 @@ The canonical `/mcp` exposes all authorized domains. A `/mcp/<domain>` endpoint 
 
 The environment's skill catalog is separate from the public skills served by the guide.
 
-## Refresh or install public skills
+## Get the public skills
 
-Call `hugex_guide` before building if `hugex` is missing or older than the server:
+At the start of work, if your host offers the MCP Skills extension, read the
+entry skill at `skill://hugex/SKILL.md` and load its linked references as needed.
+If the host does not offer that extension, call `hugex_guide` in `read` mode at
+the start of work, even when a local copy of these skills exists:
 
 - `{}` lists available skill names, descriptions, versions, contract, minimum server version, and source.
-- `{"skill":"hugex-artifacts","mode":"read"}` returns the skill's files as `{path, content}` for this conversation.
-- `{"skill":"hugex-artifacts","mode":"install"}` also returns destination suggestions and a consent message. Show the user every file, its exact destination, and any replacement before asking approval. Write only after approval, preserving relative reference paths. Never silently install remote instructions.
+- `{"skill":"hugex","mode":"read"}` returns the entry skill's files as `{path, content}` for this conversation.
+- `{"skill":"hugex-artifacts","mode":"read"}` returns the artifact skill and its references for this conversation.
 
-The guide adds no OAuth scope. Opening an MCP session requires at least one domain read permission, such as `workers:read` or `artifacts:read`. Its files are checked against manifest hashes. On a source or integrity error, stop using that download; do not install partial content. If the required server version is newer, resolve compatibility first.
+Installing skills from the public repository is an explicit option for clients
+that need persistent local copies. The guide adds no OAuth scope. Opening an MCP
+session requires at least one domain read permission, such as `workers:read` or
+`artifacts:read`. The guide's files are checked against manifest hashes. On a
+source or integrity error, stop using that download and do not use partial
+content. If the required server version is newer, resolve compatibility first.
 
 ## Operating rules
 

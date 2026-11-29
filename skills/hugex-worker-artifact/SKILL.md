@@ -2,9 +2,8 @@
 name: hugex-worker-artifact
 description: "Connect a HugeX Worker to an artifact chat or form, from discovery (or creation with hugex-workers) and an authorized test through grants, publishing, and verification. Load when a user asks for a web app or interface powered by a Worker."
 metadata:
-  hx:
-    version: "0.3.0"
-    minServerVersion: "2.0.0"
+  hx-version: "0.3.1"
+  hx-min-server-version: "2.0.0"
 ---
 
 # Connect a Worker to an artifact

@@ -1,6 +1,6 @@
 {
   "name": "hx-skills",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Agent skills for HugeX. Connect the hugex MCP, use or create a Worker, and connect it to an artifact.",
   "license": "Apache-2.0",
   "author": {

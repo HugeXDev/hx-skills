@@ -1,5 +1,11 @@
 # Connect your assistant to HugeX
 
+At the start of work, if the connected host offers the MCP Skills extension,
+read `skill://hugex/SKILL.md`. If it does not, use `hugex_guide` in `read` mode
+at the start of work, even if a local copy is present. Installing skills from
+the public repository is an explicit option when persistent local copies are
+preferred.
+
 Use the canonical URL from the settings menu (gear icon) → **AI assistants**
 in HugeX (**Asistentes de IA** in Spanish), at `/ai/connect`. If no URL is
 available, ask the environment's administrator for it. Never infer it from

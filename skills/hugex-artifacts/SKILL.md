@@ -2,9 +2,8 @@
 name: hugex-artifacts
 description: "Create, edit, debug, and roll back HugeX artifacts: web apps with optional SQLite storage and Worker connections. Load for artifact files, version conflicts, batch publishing, logs, usage stats, SELECT queries, or browser and server Worker integrations."
 metadata:
-  hx:
-    version: "0.7.1"
-    minServerVersion: "2.3.0"
+  hx-version: "0.7.2"
+  hx-min-server-version: "2.3.0"
 ---
 
 # Build artifacts

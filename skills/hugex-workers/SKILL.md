@@ -2,9 +2,8 @@
 name: hugex-workers
 description: "Find, run, create, and edit HugeX Workers through MCP: discovery, graph authoring with versioned edits, activation, test runs, and Vault credentials. Load when a user wants to use an existing Worker or build or change one."
 metadata:
-  hx:
-    version: "0.4.0"
-    minServerVersion: "2.5.0"
+  hx-version: "0.4.1"
+  hx-min-server-version: "2.5.0"
 ---
 
 # Use and build Workers

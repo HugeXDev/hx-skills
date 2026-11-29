@@ -91,8 +91,15 @@ function parseScalar(raw, file) {
   }
   const comment = trimmed.search(/(^|\s)#/)
   if (comment === 0) return ''
-  if (comment > 0) return trimmed.slice(0, comment).trim()
-  return trimmed
+  const plain = comment > 0 ? trimmed.slice(0, comment).trim() : trimmed
+  if (
+    /^[\[\]{}&*!]/.test(plain) ||
+    /^(?:null|~|true|false|yes|no|on|off)$/i.test(plain) ||
+    /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(plain)
+  ) {
+    throw new Error(`${file}: unsupported non-string YAML scalar`)
+  }
+  return plain
 }
 
 function isBlockIndicator(value) {
@@ -207,7 +214,8 @@ function parseYamlMap(yaml, file) {
 }
 
 function parseFrontmatter(text, file) {
-  const source = text.replace(/^\uFEFF/, '')
+  if (text.startsWith('\uFEFF')) throw new Error(`${file}: UTF-8 BOM is not allowed`)
+  const source = text
   const nl = source.indexOf('\n')
   const first = (nl === -1 ? source : source.slice(0, nl)).replace(/\r$/, '')
   if (first !== '---') throw new Error(`${file}: missing frontmatter`)
@@ -315,10 +323,16 @@ if (!existsSync(skillsDir)) {
     }
     let data
     try {
-      data = parseFrontmatter(readFileSync(join(skillDir, 'SKILL.md'), 'utf8'), skillFile)
+      const bytes = readFileSync(join(skillDir, 'SKILL.md'))
+      const text = new TextDecoder('utf-8', { fatal: true }).decode(bytes)
+      data = parseFrontmatter(text, skillFile)
     } catch (error) {
-      report(skillFile, error instanceof Error ? error.message.replace(`${skillFile}: `, '') : 'invalid frontmatter')
+      report(skillFile, error instanceof Error ? error.message.replace(`${skillFile}: `, '') : 'invalid frontmatter or UTF-8')
       continue
+    }
+    const allowedKeys = new Set(['name', 'description', 'metadata'])
+    for (const key of Object.keys(data)) {
+      if (!allowedKeys.has(key)) report(skillFile, `unsupported frontmatter key ${JSON.stringify(key)}`)
     }
     const name = requireString(data.name, skillFile, 'name')
     if (typeof data.name === 'string' && data.name !== '' && !NAME_RE.test(data.name)) {
@@ -328,19 +342,25 @@ if (!existsSync(skillsDir)) {
       report(skillFile, `name ${JSON.stringify(data.name)} does not match directory ${JSON.stringify(dirName)}`)
     }
     const description = requireString(data.description, skillFile, 'description')
-    const hx = data.metadata && typeof data.metadata === 'object' ? data.metadata.hx : undefined
-    if (!hx || typeof hx !== 'object' || Array.isArray(hx)) {
-      report(skillFile, 'missing metadata.hx')
+    const metadata = data.metadata
+    if (!metadata || typeof metadata !== 'object' || Array.isArray(metadata)) {
+      report(skillFile, 'metadata must be a map of string values')
       continue
     }
-    const version = requireSemver(hx.version, skillFile, 'metadata.hx.version')
-    const minServerVersion = requireSemver(hx.minServerVersion, skillFile, 'metadata.hx.minServerVersion')
+    const metadataKeys = new Set(['hx-version', 'hx-min-server-version'])
+    for (const [key, value] of Object.entries(metadata)) {
+      if (!metadataKeys.has(key)) report(skillFile, `unsupported metadata key ${JSON.stringify(key)}`)
+      if (typeof value !== 'string') report(skillFile, `metadata.${key} must be a string`)
+    }
+    const version = requireSemver(metadata['hx-version'], skillFile, 'metadata.hx-version')
+    const minServerVersion = requireSemver(metadata['hx-min-server-version'], skillFile, 'metadata.hx-min-server-version')
     if (!name || !description || !version || !minServerVersion) continue
     parsed.push({
       name: dirName,
       description,
       version,
       minServerVersion,
+      frontmatter: data,
       files,
       skillDir,
     })
@@ -368,10 +388,19 @@ const skills = parsed
     name: skill.name,
     description: skill.description,
     version: skill.version,
+    frontmatter: skill.frontmatter,
     files: skill.files
       .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))
       .map((rel) => {
         const bytes = readFileSync(join(skill.skillDir, rel))
+        let text
+        try {
+          text = new TextDecoder('utf-8', { fatal: true }).decode(bytes)
+        } catch {
+          report(`skills/${skill.name}/${rel}`, 'file is not valid UTF-8')
+          text = ''
+        }
+        if (text.startsWith('\uFEFF')) report(`skills/${skill.name}/${rel}`, 'UTF-8 BOM is not allowed')
         return {
           path: rel,
           sha256: createHash('sha256').update(bytes).digest('hex'),
@@ -379,6 +408,11 @@ const skills = parsed
         }
       }),
   }))
+
+if (errors.length > 0) {
+  for (const error of errors.sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))) console.error(error)
+  process.exit(1)
+}
 
 const manifest = {
   name: pkg.name,

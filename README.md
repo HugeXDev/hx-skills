@@ -2,6 +2,11 @@
 
 Public skills for AI assistants using the `hugex` MCP server. Start with `hugex`, then load the skill for the work you need to do. HugeX lets you design Workers on a visual canvas and connect them to apps, including editable web apps called artifacts.
 
+At the start of work, use the MCP Skills extension when your connected host
+offers it (`skill://hugex/SKILL.md`). Otherwise, read the `hugex` skill through
+`hugex_guide` in `read` mode, even if a local copy exists. Installing skills
+from this repository is an explicit option for persistent local copies.
+
 ## Install
 
 Choose one method and review the files before installing.
@@ -37,11 +42,10 @@ Copy each desired folder from `skills/`, including its references, into your cli
 
 ### Ask your connected assistant
 
-Connect the `hugex` MCP server using your environment's MCP URL and OAuth, then ask:
-
-> Call `hugex_guide` with skill `hugex` and mode `install`. Show me the returned files and exact destination before writing them.
-
-For use in the current conversation without installation, use mode `read`. Omit `skill` to list the available skills and versions. Installing these files does not configure an MCP connection or authorize operations.
+Connect the `hugex` MCP server using your environment's MCP URL and OAuth. If
+your host offers the MCP Skills extension, use `skill://hugex/SKILL.md`; if it
+does not, ask the assistant to read `hugex` through `hugex_guide` in `read`
+mode. Installing skills from this repository remains an explicit option.
 
 ## Skills
 
@@ -56,7 +60,7 @@ Learn the product in the [HugeX documentation](https://docs.hugex.co/introductio
 
 ## Versions
 
-Each skill declares its own semantic version and `metadata.hx.minServerVersion` (`2.0.0`, `2.1.0`, or `2.2.0`, depending on the skill). Compare that minimum with the server version reported during MCP initialization. The generated manifest records versions and exact file hashes. Documentation publishes the same bytes under the matching MCP contract major; `hugex_guide` serves those files and verifies their hashes. Refresh an older installed skill through the guide before building with a newer server. If the minimum exceeds your server version, resolve the mismatch before following the affected workflow.
+Each skill declares its own semantic version and `metadata.hx-min-server-version` (`2.0.0`, `2.1.0`, `2.3.0`, or `2.5.0`, depending on the skill). Compare that minimum with the server version reported during MCP initialization. The generated manifest records each skill's complete frontmatter and exact file hashes. Documentation publishes the same bytes under the matching MCP contract major; `hugex_guide` serves those files and verifies their hashes. If the minimum exceeds your server version, resolve the mismatch before following the affected workflow.
 
 ## Security
 
