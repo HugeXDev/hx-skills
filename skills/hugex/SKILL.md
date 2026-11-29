@@ -2,7 +2,7 @@
 name: hugex
 description: "Connect to HugeX with OAuth and choose the right tools and skills for Workers, artifacts, skills, tools, or Knowledge. Load when setting up the hugex MCP server or starting work in an unfamiliar HugeX environment."
 metadata:
-  hx-version: "0.4.1"
+  hx-version: "0.4.2"
   hx-min-server-version: "2.1.0"
 ---
 

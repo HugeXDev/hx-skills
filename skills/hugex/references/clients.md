@@ -153,4 +153,4 @@ with `{}` when `artifacts:read` is granted. Summarize what is visible; an empty
 list is a valid result. Do not run a Worker or publish an app as a connection
 test. If connection fails, state the observed problem and one next step without
 claiming success. For missing permissions, repeat consent; for unavailable
-objects, check the selected account, environment and access.
+objects, check the selected account, environment, and access.

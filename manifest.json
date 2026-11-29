@@ -7,25 +7,25 @@
     {
       "name": "hugex",
       "description": "Connect to HugeX with OAuth and choose the right tools and skills for Workers, artifacts, skills, tools, or Knowledge. Load when setting up the hugex MCP server or starting work in an unfamiliar HugeX environment.",
-      "version": "0.4.1",
+      "version": "0.4.2",
       "frontmatter": {
         "name": "hugex",
         "description": "Connect to HugeX with OAuth and choose the right tools and skills for Workers, artifacts, skills, tools, or Knowledge. Load when setting up the hugex MCP server or starting work in an unfamiliar HugeX environment.",
         "metadata": {
-          "hx-version": "0.4.1",
+          "hx-version": "0.4.2",
           "hx-min-server-version": "2.1.0"
         }
       },
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "849b352fddd1474e089bbe047ea4c8169a31bff9eec84e13c32e119296f9f18e",
+          "sha256": "980f437f6e8346c7c6cafff00efbfd84f9a1f167b024a09e28760584f368587a",
           "bytes": 7070
         },
         {
           "path": "references/clients.md",
-          "sha256": "2f34ef8a96c1f8384e0f41f148a1a9db01289b3ad4045bbd89769655ca834ef7",
-          "bytes": 7323
+          "sha256": "2e7cc7049b40946eb1cb36ea7e988cdd848b27bb1efa7cc03cc8b10ea38cc7c5",
+          "bytes": 7324
         }
       ]
     },
