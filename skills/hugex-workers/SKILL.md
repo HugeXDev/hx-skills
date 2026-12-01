@@ -73,6 +73,8 @@ Saving rejects problems that the change introduces and reports problems that wer
 
 ### App tools (Composio)
 
+To attach an app tool to an AI Node, add `{"kind":"composio","id":"<toolId>"}` to `llmNode.data.tools` using the ID from `tool_list`.
+
 1. `worker_tool_schema` with `{"toolId":"<ID>"}` returns the tool and its enabled `composioToolSlugs`.
 2. `worker_tool_schema` with `{"toolId":"<ID>","toolSlug":"<SLUG>"}` returns the action's `inputSchema` and `version`.
 3. In the Tool node's `data`, set `source: "composio"`, `toolId`, `toolSlug`, `toolVersion` (the returned `version`), `inputSchema`, and `args`.
