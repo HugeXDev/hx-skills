@@ -81,6 +81,14 @@ To attach an app tool to an AI Node, add `{"kind":"composio","id":"<toolId>"}` t
 
 The `inputSchema` you copy does not grant access: the server checks the tool row and the enabled slug.
 
+To create and connect a Composio tool from MCP (only `authMode: "manual"` is supported):
+
+1. Create or inspect the tool (`tool_create` with `authMode: "manual"`, or `tool_get`).
+2. Call `tool_connect` (`tools:read` + `tools:write`; `toolkit` is optional when the tool has a single toolkit). Deliver the returned `connectUrl` only to the user who asked to connect; never open it yourself.
+3. Ask the user to authorize in their browser and let you know when they finish (the final callback page does not confirm success).
+4. Call `tool_connection_status` (`tools:read`) to verify `connected: true` (do not poll in a loop; each call opens a Composio session).
+5. Run the Worker with `worker_run`. To revoke a connection, confirm with the user first and call `tool_disconnect` (`tools:read` + `tools:write`).
+
 ### Credentials
 
 Never put an API key, token, or password in node data. Ask the user for the credential name, have them provide the value through `secret_set` (`name` in `UPPER_SNAKE_CASE`, `value`, optional `description`), then reference it as `{{ secrets.NAME }}`. `secret_set` creates or updates the secret in the user's own organization and never returns the value; do not echo values back in your replies. For a superadmin editing another organization's Worker, the secret still lands in the superadmin's organization.
