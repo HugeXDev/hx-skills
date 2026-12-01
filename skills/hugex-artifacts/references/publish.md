@@ -4,7 +4,9 @@
 
 The skill's two-write example (`aaa` → `bbb` for `style.css`, then `bbb` → `ccc` for `app.js`) is the right path when each call is a complete change, and the only path when `artifact_publish` is not listed. If `style.css` and `app.js` must appear together, put both in `paths` and stage them in separate batches from `baseVersion` `aaa`. One `commit` then serves a single new version. There is no served `bbb` in between.
 
+<!-- hx:mcp-only:start -->
 Call `tools/list` first. If `artifact_publish` is absent, the server is older than 2.4.0 or the grant cannot write artifacts. Use the chained `artifact_write` example in the skill. Do not send `action`, `draftId`, or `paths` to `artifact_write`. The skill minimum stays 2.3.0 so those servers still follow the rest of the skill. A call without `artifacts:write` is rejected with `insufficient_scope` and scope `artifacts:read artifacts:write`. A grant that can write but cannot manage the artifact is `forbidden`, and any open draft stays as it was.
+<!-- hx:mcp-only:end -->
 
 The tool requires `artifacts:write` and permission to manage the artifact. A read-only grant is rejected. The actor is the signed-in account. The payload has no `actor` or `author` field. Extra keys are rejected (`unknown argument`). Each action accepts only the keys below. `additionalProperties` is false.
 

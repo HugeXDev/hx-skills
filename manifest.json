@@ -7,20 +7,22 @@
     {
       "name": "hugex",
       "description": "Connect to HugeX with OAuth and choose the right tools and skills for Workers, artifacts, skills, tools, or Knowledge. Load when setting up the hugex MCP server or starting work in an unfamiliar HugeX environment.",
-      "version": "0.4.2",
+      "version": "0.4.3",
+      "agent": false,
       "frontmatter": {
         "name": "hugex",
         "description": "Connect to HugeX with OAuth and choose the right tools and skills for Workers, artifacts, skills, tools, or Knowledge. Load when setting up the hugex MCP server or starting work in an unfamiliar HugeX environment.",
         "metadata": {
-          "hx-version": "0.4.2",
-          "hx-min-server-version": "2.1.0"
+          "hx-version": "0.4.3",
+          "hx-min-server-version": "2.1.0",
+          "hx-agent": "false"
         }
       },
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "980f437f6e8346c7c6cafff00efbfd84f9a1f167b024a09e28760584f368587a",
-          "bytes": 7070
+          "sha256": "1efbbfc393dfe3f990ff202fae2f3c088f9bdc4cb7bc2a66650bc79f6e6da0de",
+          "bytes": 7090
         },
         {
           "path": "references/clients.md",
@@ -32,20 +34,22 @@
     {
       "name": "hugex-artifacts",
       "description": "Create, edit, debug, and roll back HugeX artifacts: web apps with optional SQLite storage and Worker connections. Load for artifact files, version conflicts, batch publishing, logs, usage stats, SELECT queries, or browser and server Worker integrations.",
-      "version": "0.7.2",
+      "version": "0.7.3",
+      "agent": true,
       "frontmatter": {
         "name": "hugex-artifacts",
         "description": "Create, edit, debug, and roll back HugeX artifacts: web apps with optional SQLite storage and Worker connections. Load for artifact files, version conflicts, batch publishing, logs, usage stats, SELECT queries, or browser and server Worker integrations.",
         "metadata": {
-          "hx-version": "0.7.2",
-          "hx-min-server-version": "2.3.0"
+          "hx-version": "0.7.3",
+          "hx-min-server-version": "2.3.0",
+          "hx-agent": "true"
         }
       },
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "11ffa69fc32d33a0b5f1e1b37d8ed506bbfdcfa2c637cf2d37627c20f48b7f84",
-          "bytes": 16582
+          "sha256": "0c3b10d625fe5123bb81de87b5af74af83c3f2505cb03f4256a1ab1f30a61d7d",
+          "bytes": 16801
         },
         {
           "path": "references/loading.md",
@@ -54,8 +58,8 @@
         },
         {
           "path": "references/publish.md",
-          "sha256": "7f14b34f40da834892657fda7dfc34684caf7cf775f6ec9aee1723c79d2bdca2",
-          "bytes": 12490
+          "sha256": "0804cba15eafce4e34b4a3d77e177b86ad35ce9780c77b50dcbadb9263e84015",
+          "bytes": 12542
         },
         {
           "path": "references/sqlite.md",
@@ -72,45 +76,49 @@
     {
       "name": "hugex-worker-artifact",
       "description": "Connect a HugeX Worker to an artifact chat or form, from discovery (or creation with hugex-workers) and an authorized test through grants, publishing, and verification. Load when a user asks for a web app or interface powered by a Worker.",
-      "version": "0.3.1",
+      "version": "0.3.3",
+      "agent": true,
       "frontmatter": {
         "name": "hugex-worker-artifact",
         "description": "Connect a HugeX Worker to an artifact chat or form, from discovery (or creation with hugex-workers) and an authorized test through grants, publishing, and verification. Load when a user asks for a web app or interface powered by a Worker.",
         "metadata": {
-          "hx-version": "0.3.1",
-          "hx-min-server-version": "2.0.0"
+          "hx-version": "0.3.3",
+          "hx-min-server-version": "2.0.0",
+          "hx-agent": "true"
         }
       },
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "1b0a165b42a89c8d7d8598c71d5bb3e9a1f12c6fdfb0a59624cb32ff66c7adcb",
-          "bytes": 5806
+          "sha256": "7cedfc01e39f3a905eb4465631d28822bbce8b7daa9780dd0fc154f5731a65b6",
+          "bytes": 7306
         }
       ]
     },
     {
       "name": "hugex-workers",
       "description": "Find, run, create, and edit HugeX Workers through MCP: discovery, graph authoring with versioned edits, activation, test runs, and Vault credentials. Load when a user wants to use an existing Worker or build or change one.",
-      "version": "0.4.1",
+      "version": "0.4.3",
+      "agent": true,
       "frontmatter": {
         "name": "hugex-workers",
         "description": "Find, run, create, and edit HugeX Workers through MCP: discovery, graph authoring with versioned edits, activation, test runs, and Vault credentials. Load when a user wants to use an existing Worker or build or change one.",
         "metadata": {
-          "hx-version": "0.4.1",
-          "hx-min-server-version": "2.5.0"
+          "hx-version": "0.4.3",
+          "hx-min-server-version": "2.5.0",
+          "hx-agent": "true"
         }
       },
       "files": [
         {
           "path": "SKILL.md",
-          "sha256": "4a640c30e3683498a1cbacff513a39e094b73f43d1c744eae5ab50233188ecf2",
-          "bytes": 9948
+          "sha256": "5de286dc5d0e08d7a1c837e937da6780c97521ed862247a749ed187f63b89618",
+          "bytes": 11367
         },
         {
           "path": "references/ops.md",
-          "sha256": "0b8e3ba930d314b493dd4c7cd943af506c9603d737785d47e718d3f99843970f",
-          "bytes": 5365
+          "sha256": "c4da928625510fa26a815a1b94e5801849fcb9fb7fd1eec140460042c852179f",
+          "bytes": 6075
         }
       ]
     }

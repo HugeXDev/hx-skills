@@ -4,7 +4,9 @@ This repository is the single source of truth for the public skill text. The doc
 
 ## Content
 
-Write public content in English, for an assistant with no prior HugeX context. Keep each entrypoint brief and operational, with detailed examples in linked references. Every skill needs `name`, `description`, and flat string metadata keys `hx-version` / `hx-min-server-version` in its frontmatter. Keep descriptions specific about when to load the skill.
+Write public content in English, for an assistant with no prior HugeX context. Keep each entrypoint brief and operational, with detailed examples in linked references. Every skill needs `name`, `description`, and flat string `metadata` keys `hx-version`, `hx-min-server-version`, and `hx-agent` (`"true"` for skills synced to the desktop app's personal agent, `"false"` for MCP-connection-only skills such as `hugex`). `scripts/build-manifest.mjs` propagates `metadata["hx-agent"]` to the top-level boolean `agent` field of each skill entry in `manifest.json`. Keep descriptions specific about when to load the skill.
+
+Wrap sections that only apply to MCP clients (OAuth setup, scope tables, `hugex_guide` steps, MCP installation, and MCP server version notes) in HTML comment markers `<!-- hx:mcp-only:start -->` … `<!-- hx:mcp-only:end -->`. Normal Markdown renderers hide HTML comments, so MCP clients still see the exact same text, while the desktop app deterministically strips those blocks for the personal agent. Keep both the full MCP render and the stripped render coherent, and do not place markers inside Markdown pipe tables.
 
 Use the rules named **Terminology** and **The internal / public boundary** in the private documentation repository's contributor guide. Public terminology is summarized in the [HugeX glossary](https://docs.hugex.co/introduction/glossary/):
 

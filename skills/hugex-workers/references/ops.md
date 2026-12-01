@@ -9,7 +9,7 @@ If any op fails, nothing is saved and the result is `op_failed` with the failing
 | Op | Arguments | Effect |
 | --- | --- | --- |
 | `add_node` | `type`, optional `id`, `data`, `position`, `from`, `to` | Adds a node with the type's defaults merged with `data`. `from: {node, handle?}` connects an existing node to it; `to: {node, handle?}` connects it to an existing node |
-| `insert_node` | `type`, `between: {from, to, handle?}`, optional `id`, `data` | Replaces the edge `from → to` with `from → new → to`. Accepts Knowledge, AI Node, API, Tool, Worker node, and Crawl types |
+| `insert_node` | `type`, `between: {from, to, handle?}`, optional `id`, `data` | Replaces the edge `from → to` with `from → new → to`. Accepts Knowledge, AI Node, API, Tool, Worker node, Crawl, WebActions, and Media types |
 | `update_node` | `id`, `data` | Merges `data` into the node: objects merge, arrays and scalars replace, `null` removes a key |
 | `rename_node` | `id`, `newId` | Changes a node id and rewrites edges and `{{ id.output }}` refs in other nodes. Start cannot be renamed |
 | `remove_node` | `id`, optional `reconnect` | Removes the node and its edges. With `reconnect: true`, a node with exactly one incoming and one outgoing edge is bypassed |
@@ -22,7 +22,7 @@ Rules:
 - New ids match `^[A-Za-z][A-Za-z0-9_-]{0,63}$` and cannot reuse a Start input name. Omit `id` to get one from the type's prefix.
 - `handle` is only for a Classifier source: an option id or one of `__uncertain`, `__blocked`, `__error`. The `source-` prefix is optional. A new Classifier added with `to` needs `to.handle`.
 - Edges never target Start or leave Answer. `insert_node` needs `handle` when two edges join the same pair of nodes.
-- Refs use `{{ nodeId.output }}` for node outputs and bare names (`user_input`, `files`, `channel`, Start inputs) for Start values. A ref must point to a node that runs before this one.
+- Refs use `{{ nodeId.output }}` for node outputs and bare names (`user_input`, `files`, `channel`, `user_media`, Start inputs) for Start values. A ref must point to a node that runs before this one.
 - Call `worker_node_catalog` with a `type` for each node's fields and defaults before writing `data`.
 
 ## Examples
@@ -96,3 +96,20 @@ Never write the credential value itself in `data`.
 ```
 
 For `dictation` or `auto-send`, omit `output` (`maxSeconds` defaults to `120`, range `5`–`600`; `conversation` defaults to `600`). Optional fields on `voiceInput`: `keyterms` (string array for domain terms) and `allowPublic` (`false` by default). `output.voice` accepts a curated catalog voice ID or a custom voice ID when the selected TTS model supports `customVoiceIds`. Speech provider credentials are managed at the environment level—never put provider API keys in node `data`.
+
+### Insert a Media node
+
+Pick `<IMAGE-MODEL-ID>` from `worker_models` where `modality` is `image`. Do this only on a private Worker. `dryRun` first:
+
+```json
+{"flowId":"<ID>","baseVersion":8,"dryRun":true,"ops":[
+  {"op":"insert_node","type":"mediaNode","id":"media-1","between":{"from":"start","to":"answer-1"},"data":{
+    "kind":"image",
+    "model":"<IMAGE-MODEL-ID>",
+    "prompt":"{{ user_input }}",
+    "params":{"n":1,"aspectRatio":"1:1"}
+  }}
+]}
+```
+
+The new node's output is `{{ media-1.media }}`. For video, set `kind` to `video`, use a video model id, and set `references` to one upstream image output when that model requires a first frame. `params.n` stays `1`.

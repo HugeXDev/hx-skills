@@ -2,12 +2,14 @@
 name: hugex-workers
 description: "Find, run, create, and edit HugeX Workers through MCP: discovery, graph authoring with versioned edits, activation, test runs, and Vault credentials. Load when a user wants to use an existing Worker or build or change one."
 metadata:
-  hx-version: "0.4.1"
+  hx-version: "0.4.3"
   hx-min-server-version: "2.5.0"
+  hx-agent: "true"
 ---
 
 # Use and build Workers
 
+<!-- hx:mcp-only:start -->
 Connect the `hugex` server with OAuth as described in `hugex`. Request only what the task needs:
 
 | Task | Scopes |
@@ -19,6 +21,7 @@ Connect the `hugex` server with OAuth as described in `hugex`. Request only what
 | Create or update a Vault credential | `secrets:read` and `secrets:write`, granted together |
 
 Product access is checked independently of these scopes.
+<!-- hx:mcp-only:end -->
 
 ## Discover and inspect
 
@@ -54,7 +57,7 @@ MCP conversations are separate from artifact conversations. Worker execution doe
 Confirm the goal with the user, then:
 
 1. **Learn the nodes.** Call `worker_node_catalog` with `{}` for the summary and shared rules, then with `{"type":"<nodeType>"}` for fields, defaults, outputs, and an example. Field reference: [node reference](https://docs.hugex.co/reference/nodes/).
-2. **Discover what the graph will reference.** Models: `worker_models` (returns language and classifier models; for voice STT/TTS model IDs and voices, see [model reference](https://docs.hugex.co/reference/models/) or configure voice on the canvas). Tools: `tool_list`, then `worker_tool_schema`. Skills for an AI Node: `skill_list` and `skill_get` (not `tool_list`). Knowledge: `memo_list`. Child Workers: `worker_list`. Credentials: `secret_list`.
+2. **Discover what the graph will reference.** Models: `worker_models` (language, classifier, image, and video models, each with `modality`; for voice STT/TTS model IDs and voices, see [model reference](https://docs.hugex.co/reference/models/) or configure voice on the canvas). Tools: `tool_list`, then `worker_tool_schema`. Skills for an AI Node: `skill_list` and `skill_get` (not `tool_list`). Knowledge: `memo_list`. Child Workers: `worker_list`. Credentials: `secret_list`.
 3. **Create.** `worker_create` with `name`, optional `description`, and either `template` (`chat` or `extract`) or a full `graph`. The Worker is saved and then activated; the result has `flowId` and `stateVersion`.
 4. **Read before each edit.** `worker_get_graph` returns `graph`, `stateVersion`, `status`, and warnings. The graph is returned as stored, without redaction; never repeat credential values from it.
 5. **Edit.** `worker_edit` with `flowId`, `baseVersion` (the `stateVersion` you just read), and ordered `ops`. Pass `"dryRun":true` first for a non-trivial change: it returns `changes`, `errors`, and `warnings` and writes nothing. Ops and examples: [references/ops.md](references/ops.md). Use `worker_update` to replace the whole graph (also with `baseVersion`) or to change `name` or `description`.
@@ -89,6 +92,18 @@ An inactive Worker is a draft: only its owner, an admin of its organization, or 
 ### Voice on Start
 
 `startNode` supports an optional `voiceInput` object with three modes: `dictation` (transcribe into the input), `auto-send` (send each finished utterance), and `conversation` (open microphone, spoken `output`, and barge-in). In `conversation` mode, branches that reach `answerNode` without passing through an AI Node speak `output.fallbackPhrase`. Templates can read `{{ channel }}` (`"text"` or `"voice"`) to keep spoken replies concise. See [references/ops.md](references/ops.md) for an `update_node` example.
+
+### Images and video (`mediaNode`)
+
+Call `worker_node_catalog` with `{"type":"mediaNode"}` before you add one. If that type is missing, this runtime cannot generate images or video.
+
+Set `kind` to `image` or `video`. `model` must be a `worker_models` id whose `modality` equals `kind`. `prompt` is a template. `references` point at upstream `image` outputs, or at `media` outputs that are images. A video model that needs a first frame takes one reference. `params.n` is `1` for video. The output name is `media` (a list of `{ kind: "media", id, mediaType, mimeType }`).
+
+Video is asynchronous. The turn emits `media:start`, `media:progress`, then `media:done` or `media:error`. Stopping the run cancels the job. Do not put `mediaNode` on a public Worker: save and run fail with `media_node_public`. The same rule blocks a public artifact that calls the Worker.
+
+A user turn can pass existing assets as `media: [{ "id": "<ID>" }]`. Templates read that list as `{{ user_media }}`, which is not the Media node's `media` output.
+
+If the prompt or a reference includes a person's image or other data the user just supplied, confirm they agree before generating and again before a public share link. Guide: [Media](https://docs.hugex.co/build/media/). An `insert_node` example is in [references/ops.md](references/ops.md).
 
 ## Troubleshoot
 

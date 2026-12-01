@@ -347,19 +347,24 @@ if (!existsSync(skillsDir)) {
       report(skillFile, 'metadata must be a map of string values')
       continue
     }
-    const metadataKeys = new Set(['hx-version', 'hx-min-server-version'])
+    const metadataKeys = new Set(['hx-version', 'hx-min-server-version', 'hx-agent'])
     for (const [key, value] of Object.entries(metadata)) {
       if (!metadataKeys.has(key)) report(skillFile, `unsupported metadata key ${JSON.stringify(key)}`)
       if (typeof value !== 'string') report(skillFile, `metadata.${key} must be a string`)
     }
     const version = requireSemver(metadata['hx-version'], skillFile, 'metadata.hx-version')
     const minServerVersion = requireSemver(metadata['hx-min-server-version'], skillFile, 'metadata.hx-min-server-version')
-    if (!name || !description || !version || !minServerVersion) continue
+    const hxAgent = requireString(metadata['hx-agent'], skillFile, 'metadata.hx-agent')
+    if (hxAgent !== null && hxAgent !== 'true' && hxAgent !== 'false') {
+      report(skillFile, `metadata.hx-agent ${JSON.stringify(hxAgent)} must be "true" or "false"`)
+    }
+    if (!name || !description || !version || !minServerVersion || (hxAgent !== 'true' && hxAgent !== 'false')) continue
     parsed.push({
       name: dirName,
       description,
       version,
       minServerVersion,
+      agent: hxAgent === 'true',
       frontmatter: data,
       files,
       skillDir,
@@ -388,6 +393,7 @@ const skills = parsed
     name: skill.name,
     description: skill.description,
     version: skill.version,
+    agent: skill.agent,
     frontmatter: skill.frontmatter,
     files: skill.files
       .sort((a, b) => (a < b ? -1 : a > b ? 1 : 0))
